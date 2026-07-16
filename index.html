@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia 🤍 Alvin & Carolina</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Un rincón especial para celebrar el cumpleaños de Alvin y recordar todos nuestros bellos momentos juntos.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warm: {
+              50: '#FAF6F0',
+              100: '#F5EBE6',
+              200: '#E8D8CE',
+              300: '#D5BDAF',
+              400: '#C3A596',
+              500: '#B58D7F',
+              600: '#9C6F5F',
+              700: '#7E5345',
+              800: '#4A2E24',
+              900: '#301C15',
+            },
+            gold: {
+              100: '#FEF9E7',
+              200: '#FDF2C2',
+              300: '#FCE792',
+              400: '#FAD858',
+              500: '#D4AF37', // Gold Accent
+              600: '#AA882C',
+              700: '#80641E',
+            }
+          },
+          fontFamily: {
+            playfair: ['Playfair Display', 'serif'],
+            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF6F0;
+      overflow-x: hidden;
+    }
+
+    /* Custom Glassmorphism style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-card-dark {
+      background: rgba(48, 28, 21, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Masonry Pinterest Grid */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* Infinite Marquee Animation (Tiendanube style) */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+    .marquee-content {
+      display: flex;
+      width: max-content;
+      animation: marquee 45s linear infinite;
+    }
+    .marquee-container:hover .marquee-content {
+      animation-play-state: paused;
+    }
+
+    /* 3D Balloon Balloon Text Styles */
+    .balloon-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: #dfba82;
+      text-shadow: 
+        1px 1px 0px #bca071,
+        2px 2px 0px #bca071,
+        3px 3px 0px #9f8459,
+        4px 4px 0px #9f8459,
+        5px 5px 0px #826841,
+        6px 6px 12px rgba(74, 46, 36, 0.3),
+        8px 8px 24px rgba(74, 46, 36, 0.2);
+      animation: balloonFloat 2.5s ease-in-out infinite;
+    }
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg) scale(1); }
+      50% { transform: translateY(-15px) rotate(1.5deg) scale(1.03); }
+    }
+
+    /* Background Moving Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.55;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+    }
+    @keyframes blobFloat {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(80px, 50px) scale(1.2); }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5BDAF;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B58D7F;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-warm-200 selection:text-warm-900">
+
+  <!-- Background Animated Blobs (Rich Aesthetics) -->
+  <div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+    <div class="blob bg-[#E8D8CE] w-[400px] h-[400px] top-[10%] left-[5%]" style="animation-delay: 0s;"></div>
+    <div class="blob bg-[#FAF6F0] w-[500px] h-[500px] top-[40%] right-[10%]" style="animation-delay: 2s;"></div>
+    <div class="blob bg-[#D5BDAF] w-[350px] h-[350px] bottom-[10%] left-[20%]" style="animation-delay: 4s;"></div>
+    <div class="blob bg-[#FAF6F0] w-[300px] h-[300px] top-[70%] right-[30%]" style="animation-delay: 1s;"></div>
+  </div>
+
+  <!-- Audio Background Player Linker -->
+  <audio id="bg-audio" loop>
+    <source src="https://www.mfiles.co.uk/mp3-downloads/chopin-nocturne-op9-no2.mp3" type="audio/mp3">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <!-- ==================== 1. PANTALLA DE LOGIN ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-tr from-warm-100 via-warm-50 to-warm-200 p-4 transition-all duration-700 ease-in-out">
+    <div class="glass-card max-w-md w-full p-8 md:p-10 shadow-2xl rounded-3xl border border-white/40 text-center relative overflow-hidden transition-transform duration-500">
+      
+      <!-- Decorative Top Element -->
+      <div class="absolute -top-12 -left-12 w-24 h-24 bg-gold-300 rounded-full blur-2xl opacity-40"></div>
+      <div class="absolute -bottom-12 -right-12 w-28 h-28 bg-warm-400 rounded-full blur-2xl opacity-30"></div>
+      
+      <!-- Heart Icon Header -->
+      <div class="w-16 h-16 bg-white/70 border border-white/60 rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+        <i class="fa-solid fa-heart text-2xl text-warm-600 animate-pulse"></i>
+      </div>
+      
+      <h1 class="font-playfair text-3xl md:text-4xl text-warm-900 mb-2 font-bold tracking-tight">Bienvenido a Nuestro Espacio</h1>
+      <p class="font-jakarta text-warm-600 text-sm mb-8 leading-relaxed">Por favor, inicia sesión para revelar nuestros recuerdos.</p>
+      
+      <form id="login-form" class="space-y-5 text-left">
+        <div>
+          <label for="username" class="block text-xs font-semibold text-warm-700 uppercase tracking-wider mb-2 pl-1">Usuario</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-warm-400">
+              <i class="fa-regular fa-user text-sm"></i>
+            </span>
+            <input type="text" id="username" required autocomplete="username"
+              class="w-full pl-10 pr-4 py-3 bg-white/60 border border-warm-200 rounded-2xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all duration-300 shadow-sm"
+              placeholder="Introduce tu usuario">
+          </div>
+        </div>
+        
+        <div>
+          <label for="password" class="block text-xs font-semibold text-warm-700 uppercase tracking-wider mb-2 pl-1">Contraseña</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-warm-400">
+              <i class="fa-solid fa-lock text-sm"></i>
+            </span>
+            <input type="password" id="password" required autocomplete="current-password"
+              class="w-full pl-10 pr-10 py-3 bg-white/60 border border-warm-200 rounded-2xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all duration-300 shadow-sm"
+              placeholder="••••••••">
+            <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-warm-400 hover:text-warm-600">
+              <i class="fa-regular fa-eye text-sm" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div id="login-error" class="hidden text-xs text-red-500 font-semibold mt-2 text-center bg-red-50 border border-red-100 py-2.5 rounded-xl transition-all">
+          <i class="fa-solid fa-circle-exclamation mr-1"></i> Usuario o contraseña incorrectos.
+        </div>
+        
+        <button type="submit" 
+          class="w-full py-3.5 bg-gradient-to-r from-warm-700 to-warm-600 hover:from-warm-800 hover:to-warm-700 text-white font-semibold rounded-2xl shadow-lg shadow-warm-700/20 hover:shadow-warm-800/30 transform hover:-translate-y-0.5 transition-all duration-300 text-sm tracking-wide mt-2">
+          Iniciar Sesión <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. ANIMACIÓN DE BIENVENIDA (ALVIN ONLY) ==================== -->
+  <div id="alvin-welcome-overlay" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 backdrop-blur-lg p-6 text-center transition-all duration-700 ease-in-out">
+    <div class="max-w-2xl px-4 flex flex-col items-center justify-center">
+      <!-- 3D Balloon Text -->
+      <h2 id="birthday-title" class="balloon-text text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider select-none leading-tight mb-8">
+        🎈 ¡Feliz Cumpleaños! 🎈
+      </h2>
+      <p class="font-playfair italic text-2xl sm:text-3xl text-warm-100/90 font-medium tracking-wide mt-2 opacity-0 transform translate-y-4 transition-all duration-[1000ms]" id="birthday-subtitle">
+        Alvin, el amor de mi vida
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 3. APLICACIÓN PRINCIPAL (PANEL DE RECUERDOS) ==================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+    
+    <!-- HEADER -->
+    <header class="w-full py-6 px-6 sm:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 z-30 relative max-w-7xl mx-auto">
+      <div class="text-center sm:text-left">
+        <h1 class="font-playfair text-3xl sm:text-4xl text-warm-900 font-bold tracking-tight">
+          Nuestra Historia <span class="text-gold-500">🤍</span>
+        </h1>
+        <p class="font-jakarta text-warm-600 text-sm mt-1">Un espacio dedicado a nosotros</p>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <!-- Admin button only visible to Carolina -->
+        <button id="admin-upload-btn" class="hidden px-5 py-2.5 bg-gradient-to-r from-gold-500 to-warm-500 hover:from-gold-600 hover:to-warm-600 text-white font-medium text-sm rounded-full shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300">
+          <i class="fa-solid fa-sparkles mr-2"></i>Subir Recuerdos
+        </button>
+        
+        <!-- Logout Button -->
+        <button id="logout-btn" class="p-2.5 bg-white/50 border border-warm-200 hover:bg-white text-warm-700 hover:text-warm-900 rounded-full shadow-sm hover:shadow transition-all duration-300 tooltip" title="Cerrar Sesión">
+          <i class="fa-solid fa-right-from-bracket text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 sm:px-10 pb-28 space-y-12">
+      
+      <!-- CONTADOR DE ANIVERSARIO -->
+      <section class="w-full">
+        <div class="glass-card p-6 md:p-10 rounded-3xl shadow-xl text-center relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-36 h-36 bg-warm-200 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+          <div class="absolute -left-16 -bottom-16 w-36 h-36 bg-gold-200 rounded-full blur-3xl opacity-40 pointer-events-none"></div>
+          
+          <h3 class="font-playfair italic text-2xl text-warm-800 font-semibold mb-2">Nuestro Tiempo Juntos</h3>
+          <p class="font-jakarta text-warm-500 text-xs sm:text-sm mb-8">Llevamos coleccionando sonrisas desde el 1 de marzo de 2026</p>
+          
+          <!-- Counter Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <!-- Days -->
+            <div class="bg-white/60 backdrop-blur-sm border border-white/40 p-4 sm:p-6 rounded-2xl shadow-sm">
+              <span id="counter-days" class="block font-playfair font-bold text-4xl sm:text-5xl text-warm-800 tracking-tight glow-text">00</span>
+              <span class="text-xs font-semibold text-warm-500 uppercase tracking-wider mt-1 block">Días</span>
+            </div>
+            <!-- Hours -->
+            <div class="bg-white/60 backdrop-blur-sm border border-white/40 p-4 sm:p-6 rounded-2xl shadow-sm">
+              <span id="counter-hours" class="block font-playfair font-bold text-4xl sm:text-5xl text-warm-800 tracking-tight glow-text">00</span>
+              <span class="text-xs font-semibold text-warm-500 uppercase tracking-wider mt-1 block">Horas</span>
+            </div>
+            <!-- Minutes -->
+            <div class="bg-white/60 backdrop-blur-sm border border-white/40 p-4 sm:p-6 rounded-2xl shadow-sm">
+              <span id="counter-minutes" class="block font-playfair font-bold text-4xl sm:text-5xl text-warm-800 tracking-tight glow-text">00</span>
+              <span class="text-xs font-semibold text-warm-500 uppercase tracking-wider mt-1 block">Minutos</span>
+            </div>
+            <!-- Seconds -->
+            <div class="bg-white/60 backdrop-blur-sm border border-white/40 p-4 sm:p-6 rounded-2xl shadow-sm">
+              <span id="counter-seconds" class="block font-playfair font-bold text-4xl sm:text-5xl text-gold-500 tracking-tight glow-text">00</span>
+              <span class="text-xs font-semibold text-warm-500 uppercase tracking-wider mt-1 block">Segundos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANDA DESPLAZABLE INFINITA (Marquee) -->
+      <section class="w-full py-4 bg-white/30 backdrop-blur-md rounded-2xl border border-white/30 overflow-hidden shadow-sm">
+        <div class="marquee-container w-full select-none">
+          <div class="marquee-content gap-8 px-4 flex items-center">
+            
+            <!-- Slide 1 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Eres mi lugar favorito en el mundo 🤍</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 2 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Por mil aventuras más tomados de la mano ✨</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 3 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Cada segundo a tu lado cuenta ⏱️</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 4 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Te amo más de lo que las palabras pueden expresar 🥰</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 5 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Mi hogar eres tú 🏠</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+
+            <!-- Duplicate elements for infinite scroll loop -->
+            <!-- Slide 1 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Eres mi lugar favorito en el mundo 🤍</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 2 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Por mil aventuras más tomados de la mano ✨</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 3 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Cada segundo a tu lado cuenta ⏱️</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 4 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Te amo más de lo que las palabras pueden expresar 🥰</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+            <!-- Slide 5 -->
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cover bg-center border border-white" style="background-image: url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&q=80&w=150')"></div>
+              <span class="font-playfair italic text-warm-800 font-semibold text-sm sm:text-base">Mi hogar eres tú 🏠</span>
+            </div>
+            <span class="text-warm-400 mx-2">•</span>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERÍA PINTEREST (MASONRY GRID) -->
+      <section class="w-full">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-playfair text-2xl sm:text-3xl font-semibold text-warm-900">Nuestros Recuerdos</h2>
+          <div class="h-[1px] flex-grow bg-warm-200/60 ml-6"></div>
+        </div>
+        
+        <!-- Pinterest Column Layout -->
+        <div id="gallery-grid" class="masonry-grid w-full">
+          <!-- Gallery Cards generated via Javascript -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 4. APPLE MUSIC STYLE FLOATING MUSIC PLAYER ==================== -->
+  <div id="music-player" class="hidden fixed bottom-6 left-6 z-40 max-w-[280px] sm:max-w-xs w-full bg-white/70 backdrop-blur-xl border border-white/40 shadow-2xl rounded-2xl p-4 flex items-center gap-4 transition-all duration-500 hover:shadow-warm-700/10">
+    <!-- Album Art / Vinyl -->
+    <div class="relative w-12 h-12 bg-warm-200 rounded-lg flex-shrink-0 overflow-hidden shadow-md flex items-center justify-center bg-gradient-to-br from-warm-300 to-warm-400">
+      <i class="fa-solid fa-music text-warm-700 text-lg" id="player-music-icon"></i>
+      <div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+        <i class="fa-solid fa-disc text-white text-xl animate-spin" style="animation-duration: 4s;"></i>
+      </div>
+    </div>
+    
+    <!-- Track Metadata & Controls -->
+    <div class="flex-grow min-w-0">
+      <!-- Apple Music Redirect -->
+      <a href="https://music.apple.com/mx/playlist/pl.u-r2yBDEYuR8Ng5G8" target="_blank" rel="noopener noreferrer"
+        class="block text-xs font-bold text-warm-800 hover:text-gold-600 truncate transition-colors">
+        Nuestra Playlist <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5"></i>
+      </a>
+      
+      <p class="text-[11px] text-warm-500 truncate mt-0.5" id="track-name">Chopin - Nocturne Op.9 No.2</p>
+      
+      <!-- Progress Bar (Fake Visual, elegant) -->
+      <div class="w-full bg-warm-200 h-1 rounded-full mt-2 overflow-hidden">
+        <div id="audio-progress" class="bg-warm-600 h-full w-[40%] rounded-full transition-all duration-300"></div>
+      </div>
+    </div>
+    
+    <!-- Controls button -->
+    <button id="player-play-btn" class="w-9 h-9 bg-warm-800 text-white rounded-full flex items-center justify-center shadow-md hover:bg-warm-700 transition-all duration-300 transform active:scale-95 flex-shrink-0">
+      <i class="fa-solid fa-play text-xs pl-0.5" id="play-icon"></i>
+    </button>
+  </div>
+
+  <!-- ==================== 5. MODAL FORMULARIO DE RECUERDOS (CAROLINA ONLY) ==================== -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 transition-all duration-500">
+    <div class="glass-card max-w-lg w-full p-6 sm:p-8 rounded-3xl shadow-2xl border border-white/50 relative">
+      
+      <!-- Close button -->
+      <button id="close-modal-btn" class="absolute top-4 right-4 text-warm-500 hover:text-warm-800 transition-colors p-2 rounded-full hover:bg-white/40">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      
+      <h3 class="font-playfair text-2xl font-bold text-warm-900 mb-2">Crear Nuevo Recuerdo</h3>
+      <p class="font-jakarta text-xs text-warm-600 mb-6">Agrega una foto, video o una carta especial a nuestro álbum.</p>
+      
+      <form id="upload-form" class="space-y-4">
+        <!-- Type Selection -->
+        <div>
+          <label class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-2 pl-1">Tipo de Recuerdo</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-photo-label">
+              <input type="radio" name="memory-type" value="photo" checked class="sr-only" id="type-photo">
+              <i class="fa-regular fa-image mr-1.5 text-warm-600"></i> Foto
+            </label>
+            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-video-label">
+              <input type="radio" name="memory-type" value="video" class="sr-only" id="type-video">
+              <i class="fa-regular fa-circle-play mr-1.5 text-warm-600"></i> Video
+            </label>
+            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-letter-label">
+              <input type="radio" name="memory-type" value="letter" class="sr-only" id="type-letter">
+              <i class="fa-regular fa-envelope mr-1.5 text-warm-600"></i> Carta
+            </label>
+          </div>
+        </div>
+
+        <!-- Caption/Title -->
+        <div>
+          <label for="memory-title" class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-1.5 pl-1">Título o Descripción Corta</label>
+          <input type="text" id="memory-title" required
+            class="w-full px-4 py-2.5 bg-white/60 border border-warm-200 rounded-xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all shadow-sm"
+            placeholder="Ej. El día que fuimos al parque">
+        </div>
+
+        <!-- Dynamic Field (URL or Textarea) -->
+        <div id="url-field-container">
+          <label for="memory-url" class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-1.5 pl-1">Enlace de Imagen / Video</label>
+          <input type="url" id="memory-url" required
+            class="w-full px-4 py-2.5 bg-white/60 border border-warm-200 rounded-xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all shadow-sm"
+            placeholder="Enlace de Google Drive, Unsplash, etc.">
+          <p class="text-[10px] text-warm-500 mt-1 pl-1">
+            <i class="fa-solid fa-info-circle mr-0.5"></i> Si usas un enlace de compartir de Google Drive de una foto individual, el sistema lo convertirá automáticamente.
+          </p>
+        </div>
+
+        <div id="content-field-container" class="hidden">
+          <label for="memory-content" class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-1.5 pl-1">Contenido de la Carta</label>
+          <textarea id="memory-content" rows="4"
+            class="w-full px-4 py-2.5 bg-white/60 border border-warm-200 rounded-xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all shadow-sm"
+            placeholder="Escribe tus palabras aquí..."></textarea>
+        </div>
+
+        <!-- Optional Date -->
+        <div>
+          <label for="memory-date" class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-1.5 pl-1">Fecha del Recuerdo (Opcional)</label>
+          <input type="date" id="memory-date"
+            class="w-full px-4 py-2.5 bg-white/60 border border-warm-200 rounded-xl text-warm-800 placeholder-warm-400 text-sm focus:outline-none focus:ring-2 focus:ring-warm-500 focus:border-transparent transition-all shadow-sm">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" 
+          class="w-full py-3 bg-gradient-to-r from-warm-700 to-warm-600 hover:from-warm-800 hover:to-warm-700 text-white font-semibold rounded-2xl shadow-lg shadow-warm-700/10 hover:shadow-warm-800/20 transform hover:-translate-y-0.5 transition-all duration-300 text-sm mt-4">
+          Guardar Recuerdo <i class="fa-solid fa-check ml-1.5 text-xs"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-warm-800 text-white font-medium text-xs px-5 py-3 rounded-xl shadow-xl border border-warm-700/40 items-center gap-2.5 transition-all duration-300 transform translate-y-10 opacity-0">
+    <span id="toast-icon" class="text-gold-400"><i class="fa-solid fa-circle-check"></i></span>
+    <span id="toast-message">Recuerdo añadido exitosamente</span>
+  </div>
+
+  <!-- ==================== LOGICA JAVASCRIPT ==================== -->
+  <script>
+    // Configuración y Estados
+    const USERS = {
+      alvin: { pass: '10082001', role: 'user', name: 'Alvin' },
+      Carolina: { pass: '24102003', role: 'admin', name: 'Carolina' }
+    };
+    
+    // Fecha de Aniversario: 1 de Marzo de 2026 (01 de marzo de 2026)
+    // Usamos formato UTC/Local. Definimos: 2026-03-01T00:00:00
+    const ANNIVERSARY_DATE = new Date('2026-03-01T00:00:00');
+    
+    let currentUser = null;
+    let memories = [];
+    
+    // Lista de recuerdos por defecto (para que no esté vacío el sitio al entrar)
+    const DEFAULT_MEMORIES = [
+      {
+        id: 'default-1',
+        type: 'photo',
+        title: 'Bajo el cielo dorado',
+        url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=600',
+        date: '2026-03-15',
+        isDefault: true
+      },
+      {
+        id: 'default-2',
+        type: 'letter',
+        title: 'Para el niño que robó mi corazón',
+        content: 'Eres el rayo de sol que ilumina mis mañanas y la paz que me abraza por las noches. Desde aquel 1 de marzo de 2026, cada día contigo se siente como un regalo eterno. Te amo de aquí a las estrellas, ida y vuelta.',
+        date: '2026-04-01',
+        isDefault: true
+      },
+      {
+        id: 'default-3',
+        type: 'photo',
+        title: 'Cómplices de risas y aventuras',
+        url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=600',
+        date: '2026-05-10',
+        isDefault: true
+      },
+      {
+        id: 'default-4',
+        type: 'video',
+        title: 'Nuestra melodía favorita',
+        url: 'https://www.w3schools.com/html/mov_bbb.mp4', // Ejemplo de video estable de prueba
+        date: '2026-06-20',
+        isDefault: true
+      },
+      {
+        id: 'default-5',
+        type: 'letter',
+        title: 'Un pequeño recordatorio',
+        content: 'No olvides nunca lo valioso que eres, lo brillante de tu mente y el hermoso corazón que tienes. Me siento sumamente afortunada de llamarme tu novia y caminar de tu mano. ¡Hoy celebramos tu vida!',
+        date: '2026-07-01',
+        isDefault: true
+      }
+    ];
+
+    // Selectores DOM
+    const loginScreen = document.getElementById('login-screen');
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const eyeIcon = document.getElementById('eye-icon');
+    const loginError = document.getElementById('login-error');
+    
+    const alvinWelcomeOverlay = document.getElementById('alvin-welcome-overlay');
+    const birthdayTitle = document.getElementById('birthday-title');
+    const birthdaySubtitle = document.getElementById('birthday-subtitle');
+    
+    const mainApp = document.getElementById('main-app');
+    const adminUploadBtn = document.getElementById('admin-upload-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    
+    // Contadores
+    const daysEl = document.getElementById('counter-days');
+    const hoursEl = document.getElementById('counter-hours');
+    const minutesEl = document.getElementById('counter-minutes');
+    const secondsEl = document.getElementById('counter-seconds');
+    
+    // Galería
+    const galleryGrid = document.getElementById('gallery-grid');
+    
+    // Audio Player
+    const bgAudio = document.getElementById('bg-audio');
+    const musicPlayer = document.getElementById('music-player');
+    const playerPlayBtn = document.getElementById('player-play-btn');
+    const playIcon = document.getElementById('play-icon');
+    const trackNameEl = document.getElementById('track-name');
+    const audioProgress = document.getElementById('audio-progress');
+    const playerMusicIcon = document.getElementById('player-music-icon');
+    
+    // Modal
+    const uploadModal = document.getElementById('upload-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const uploadForm = document.getElementById('upload-form');
+    const memoryTitleInput = document.getElementById('memory-title');
+    const memoryUrlInput = document.getElementById('memory-url');
+    const memoryContentInput = document.getElementById('memory-content');
+    const memoryDateInput = document.getElementById('memory-date');
+    const urlFieldContainer = document.getElementById('url-field-container');
+    const contentFieldContainer = document.getElementById('content-field-container');
+    
+    const typePhoto = document.getElementById('type-photo');
+    const typeVideo = document.getElementById('type-video');
+    const typeLetter = document.getElementById('type-letter');
+    const typePhotoLabel = document.getElementById('type-photo-label');
+    const typeVideoLabel = document.getElementById('type-video-label');
+    const typeLetterLabel = document.getElementById('type-letter-label');
+    
+    // Toast
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+    });
+
+    function initApp() {
+      // Checar si hay sesión guardada en sessionStorage
+      const savedUserStr = sessionStorage.getItem('ayc_session');
+      if (savedUserStr) {
+        try {
+          const user = JSON.parse(savedUserStr);
+          if (USERS[user.username]) {
+            currentUser = user;
+            showDashboardDirectly();
+            return;
+          }
+        } catch (e) {
+          sessionStorage.removeItem('ayc_session');
+        }
+      }
+      
+      // Mostrar login inicialmente si no hay sesión
+      loginScreen.classList.remove('hidden');
+    }
+
+    // Toggle para visualizar contraseña
+    togglePasswordBtn.addEventListener('click', () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.className = 'fa-regular fa-eye-slash text-sm';
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.className = 'fa-regular fa-eye text-sm';
+      }
+    });
+
+    // Envío del Login Form
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+      
+      const matchedUser = USERS[username];
+      
+      if (matchedUser && matchedUser.pass === password) {
+        // Credenciales correctas
+        loginError.classList.add('hidden');
+        currentUser = { username, role: matchedUser.role, name: matchedUser.name };
+        sessionStorage.setItem('ayc_session', JSON.stringify(currentUser));
+        
+        // Iniciar la música de fondo aprovechando la interacción del usuario
+        playBackgroundAudio();
+        
+        if (currentUser.username === 'alvin') {
+          // Secuencia exclusiva de Alvin
+          triggerAlvinBirthdaySequence();
+        } else {
+          // Acceso directo para Carolina (u otros autorizados)
+          showDashboardDirectly();
+        }
+      } else {
+        // Credenciales erróneas
+        loginError.classList.remove('hidden');
+        loginError.classList.add('animate-shake');
+        setTimeout(() => loginError.classList.remove('animate-shake'), 500);
+      }
+    });
+
+    // Función para arrancar audio
+    function playBackgroundAudio() {
+      bgAudio.play()
+        .then(() => {
+          updateAudioPlayerState(true);
+        })
+        .catch(err => {
+          console.log("Autoplay bloqueado o archivo no cargado, requiere play manual en el reproductor.");
+          updateAudioPlayerState(false);
+        });
+    }
+
+    function updateAudioPlayerState(isPlaying) {
+      if (isPlaying) {
+        playIcon.className = 'fa-solid fa-pause text-xs';
+        playerMusicIcon.classList.add('animate-bounce');
+        // Simular progreso de Apple Music de manera visual
+        audioProgress.style.width = '70%'; 
+      } else {
+        playIcon.className = 'fa-solid fa-play text-xs pl-0.5';
+        playerMusicIcon.classList.remove('animate-bounce');
+      }
+    }
+
+    // Control del Reproductor de Música
+    playerPlayBtn.addEventListener('click', () => {
+      if (bgAudio.paused) {
+        bgAudio.play()
+          .then(() => updateAudioPlayerState(true))
+          .catch(e => console.log(e));
+      } else {
+        bgAudio.pause();
+        updateAudioPlayerState(false);
+      }
+    });
+
+    // Monitoreo visual de la duración real si carga
+    bgAudio.addEventListener('timeupdate', () => {
+      if (bgAudio.duration) {
+        const pct = (bgAudio.currentTime / bgAudio.duration) * 100;
+        audioProgress.style.width = `${pct}%`;
+      }
+    });
+
+    // Secuencia de Cumpleaños para Alvin (5 segundos exactos)
+    function triggerAlvinBirthdaySequence() {
+      // 1. Ocultar pantalla de Login con desvanecimiento
+      loginScreen.classList.add('opacity-0');
+      setTimeout(() => {
+        loginScreen.classList.add('hidden');
+      }, 700);
+      
+      // 2. Mostrar pantalla de bienvenida oscura
+      alvinWelcomeOverlay.classList.remove('hidden');
+      
+      // Lanzar subtítulo con ligero delay
+      setTimeout(() => {
+        birthdaySubtitle.classList.remove('opacity-0', 'translate-y-4');
+      }, 1000);
+      
+      // 3. Lanzar Confetti
+      // Configurar ráfagas continuas durante los 5 segundos con el esquema de colores cálidos
+      const end = Date.now() + 5000;
+      const warmColors = ['#D4AF37', '#FAF6F0', '#E8D8CE', '#B58D7F', '#7E5345']; // oro, hueso, arena, café, café oscuro
+
+      (function frame() {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.8 },
+          colors: warmColors
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.8 },
+          colors: warmColors
+        });
+        
+        // Efecto globos flotando lanzados desde el centro-abajo
+        if (Math.random() < 0.15) {
+          confetti({
+            particleCount: 1,
+            angle: 90,
+            spread: 45,
+            origin: { x: Math.random(), y: 1 },
+            colors: warmColors,
+            scalar: 2.5, // Hace que parezcan globos más grandes
+            drift: 0.5,
+            gravity: 0.55
+          });
+        }
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+      
+      // 4. Terminar a los 5 segundos, desvanecer y mostrar dashboard
+      setTimeout(() => {
+        alvinWelcomeOverlay.classList.add('opacity-0');
+        setTimeout(() => {
+          alvinWelcomeOverlay.classList.add('hidden');
+          setupDashboard();
+        }, 1000);
+      }, 5000);
+    }
+
+    // Mostrar el dashboard directamente (sin animación de Alvin)
+    function showDashboardDirectly() {
+      loginScreen.classList.add('opacity-0');
+      setTimeout(() => {
+        loginScreen.classList.add('hidden');
+        setupDashboard();
+      }, 700);
+    }
+
+    // Configuración del Dashboard principal
+    function setupDashboard() {
+      mainApp.classList.remove('hidden');
+      mainApp.classList.add('animate-fade-in');
+      musicPlayer.classList.remove('hidden');
+      musicPlayer.classList.add('animate-slide-up');
+      
+      // Ajustar visibilidad del panel de administración
+      if (currentUser && currentUser.role === 'admin') {
+        adminUploadBtn.classList.remove('hidden');
+      } else {
+        adminUploadBtn.classList.add('hidden');
+      }
+      
+      // Iniciar contador
+      startAnniversaryCounter();
+      
+      // Cargar y mostrar galería
+      loadMemories();
+      renderGallery();
+    }
+
+    // Salir del sitio
+    logoutBtn.addEventListener('click', () => {
+      // Detener audio
+      bgAudio.pause();
+      bgAudio.currentTime = 0;
+      updateAudioPlayerState(false);
+      
+      // Limpiar sesión
+      sessionStorage.removeItem('ayc_session');
+      currentUser = null;
+      
+      // Ocultar paneles y redirigir a Login
+      mainApp.classList.add('hidden');
+      musicPlayer.classList.add('hidden');
+      loginScreen.classList.remove('hidden', 'opacity-0');
+      usernameInput.value = '';
+      passwordInput.value = '';
+      loginError.classList.add('hidden');
+    });
+
+    // ==================== CONTADOR DE TIEMPO REAL ====================
+    let counterInterval = null;
+    function startAnniversaryCounter() {
+      if (counterInterval) clearInterval(counterInterval);
+      
+      function updateCounter() {
+        const now = new Date();
+        const diffMs = now - ANNIVERSARY_DATE;
+        
+        if (diffMs < 0) {
+          // Si por alguna razón la fecha es en el futuro
+          daysEl.innerText = "00";
+          hoursEl.innerText = "00";
+          minutesEl.innerText = "00";
+          secondsEl.innerText = "00";
+          return;
+        }
+        
+        // Conversión a unidades de tiempo
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const totalHours = Math.floor(totalMinutes / 60);
+        const days = Math.floor(totalHours / 24);
+        
+        const hours = totalHours % 24;
+        const minutes = totalMinutes % 60;
+        const seconds = totalSeconds % 60;
+        
+        // Formateo con dos dígitos
+        daysEl.innerText = String(days).padStart(2, '0');
+        hoursEl.innerText = String(hours).padStart(2, '0');
+        minutesEl.innerText = String(minutes).padStart(2, '0');
+        secondsEl.innerText = String(seconds).padStart(2, '0');
+      }
+      
+      updateCounter();
+      counterInterval = setInterval(updateCounter, 1000);
+    }
+
+    // ==================== GOOGLE DRIVE PARSER ====================
+    // Convierte: https://drive.google.com/file/d/ID/view?usp=sharing
+    // O: https://drive.google.com/open?id=ID
+    // A: https://drive.google.com/uc?export=view&id=ID
+    function convertGoogleDriveLink(url) {
+      if (!url) return '';
+      let fileId = '';
+      
+      // Regex para /file/d/ID/
+      const fileIdRegex = /\/file\/d\/([a-zA-Z0-9_-]+)/;
+      const fileMatch = url.match(fileIdRegex);
+      
+      if (fileMatch && fileMatch[1]) {
+        fileId = fileMatch[1];
+      } else {
+        // Regex para open?id=ID
+        const idRegex = /[?&]id=([a-zA-Z0-9_-]+)/;
+        const idMatch = url.match(idRegex);
+        if (idMatch && idMatch[1]) {
+          fileId = idMatch[1];
+        }
+      }
+      
+      if (fileId) {
+        return `https://drive.google.com/uc?export=view&id=${fileId}`;
+      }
+      
+      // Si no es un enlace de Drive reconocible, se retorna tal cual
+      return url;
+    }
+
+    // ==================== MANEJO DE MEMORIAS (LOCAL STORAGE) ====================
+    function loadMemories() {
+      const stored = localStorage.getItem('ayc_memories');
+      let customMemories = [];
+      if (stored) {
+        try {
+          customMemories = JSON.parse(stored);
+        } catch (e) {
+          localStorage.removeItem('ayc_memories');
+        }
+      }
+      // Unir los recuerdos por defecto con los personalizados cargados
+      memories = [...customMemories, ...DEFAULT_MEMORIES];
+      
+      // Ordenar por fecha de forma descendente (más recientes arriba)
+      memories.sort((a, b) => {
+        const dateA = a.date ? new Date(a.date) : new Date(0);
+        const dateB = b.date ? new Date(b.date) : new Date(0);
+        return dateB - dateA;
+      });
+    }
+
+    function saveCustomMemoriesToLocalStorage(customList) {
+      localStorage.setItem('ayc_memories', JSON.stringify(customList));
+    }
+
+    // RENDERIZAR GALERÍA PINTEREST
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      
+      if (memories.length === 0) {
+        galleryGrid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-warm-500">
+            <i class="fa-regular fa-folder-open text-4xl mb-3 block"></i>
+            <p class="font-playfair italic text-lg">No hay recuerdos en nuestro baúl aún.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      memories.forEach(memory => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'masonry-item';
+        
+        let mediaContentHtml = '';
+        
+        if (memory.type === 'photo') {
+          mediaContentHtml = `
+            <div class="relative overflow-hidden group">
+              <img src="${memory.url}" alt="${memory.title}" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+              <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+            </div>
+          `;
+        } else if (memory.type === 'video') {
+          mediaContentHtml = `
+            <div class="relative overflow-hidden bg-black rounded-t-2xl">
+              <video src="${memory.url}" controls class="w-full h-auto max-h-[350px] object-contain" preload="metadata"></video>
+            </div>
+          `;
+        } else if (memory.type === 'letter') {
+          mediaContentHtml = `
+            <div class="p-6 bg-gradient-to-br from-gold-100/50 to-warm-100/50 border-b border-warm-200/40 relative">
+              <span class="absolute top-4 right-4 text-warm-300 text-3xl font-playfair select-none"><i class="fa-solid fa-quote-right opacity-30"></i></span>
+              <p class="font-playfair italic text-warm-850 text-sm sm:text-base leading-relaxed whitespace-pre-line relative z-10 text-warm-900">${memory.content}</p>
+            </div>
+          `;
+        }
+        
+        // Si el usuario es admin (Carolina), se habilita el botón de eliminar
+        const showDeleteBtn = currentUser && currentUser.role === 'admin';
+        const deleteButtonHtml = showDeleteBtn 
+          ? `<button onclick="deleteMemory('${memory.id}')" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-red-500/80 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 duration-200" title="Eliminar Recuerdo">
+               <i class="fa-regular fa-trash-can text-sm"></i>
+             </button>`
+          : '';
+
+        // Contenedor principal de la tarjeta con estilo Glassmorphic
+        itemEl.innerHTML = `
+          <div class="relative glass-card rounded-2xl overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 border border-white/40">
+            ${deleteButtonHtml}
+            ${mediaContentHtml}
+            <div class="p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-playfair font-bold text-warm-900 text-sm sm:text-base truncate" title="${memory.title}">${memory.title}</h4>
+                ${memory.date ? `<span class="text-[10px] text-warm-500 font-semibold bg-white/60 px-2 py-0.5 rounded-full border border-warm-200/30 whitespace-nowrap">${formatMemoryDate(memory.date)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        galleryGrid.appendChild(itemEl);
+      });
+    }
+
+    function formatMemoryDate(dateStr) {
+      if (!dateStr) return '';
+      const [year, month, day] = dateStr.split('-');
+      // Formatear a DD/MM/AAAA
+      return `${day}/${month}/${year}`;
+    }
+
+    // ELIMINAR RECUERDO
+    window.deleteMemory = function(id) {
+      // Buscar en local storage
+      const stored = localStorage.getItem('ayc_memories');
+      if (!stored) return;
+      
+      try {
+        let customList = JSON.parse(stored);
+        const filteredList = customList.filter(item => item.id !== id);
+        
+        // Guardar de vuelta en local storage
+        saveCustomMemoriesToLocalStorage(filteredList);
+        
+        // Recargar datos y volver a renderizar
+        loadMemories();
+        renderGallery();
+        
+        showToast("Recuerdo eliminado del baúl");
+      } catch (e) {
+        console.error("Error al borrar el recuerdo:", e);
+      }
+    };
+
+    // ==================== EVENTOS Y COMPORTAMIENTO MODAL ====================
+    adminUploadBtn.addEventListener('click', () => {
+      // Limpiar formulario antes de abrir
+      uploadForm.reset();
+      resetModalFields();
+      uploadModal.classList.remove('hidden');
+      uploadModal.classList.add('flex');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      uploadModal.classList.add('hidden');
+      uploadModal.classList.remove('flex');
+    });
+
+    // Control de visibilidad de los campos en el modal según tipo de recurso
+    function resetModalFields() {
+      urlFieldContainer.classList.remove('hidden');
+      memoryUrlInput.required = true;
+      contentFieldContainer.classList.add('hidden');
+      memoryContentInput.required = false;
+      
+      // Reset active visual states for inputs
+      updateTypeVisuals('photo');
+    }
+
+    function updateTypeVisuals(type) {
+      // Reset classes
+      typePhotoLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
+      typeVideoLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
+      typeLetterLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
+      
+      if (type === 'photo') {
+        typePhotoLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+      } else if (type === 'video') {
+        typeVideoLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+      } else if (type === 'letter') {
+        typeLetterLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+      }
+    }
+
+    typePhoto.addEventListener('change', () => {
+      urlFieldContainer.classList.remove('hidden');
+      memoryUrlInput.required = true;
+      contentFieldContainer.classList.add('hidden');
+      memoryContentInput.required = false;
+      updateTypeVisuals('photo');
+    });
+
+    typeVideo.addEventListener('change', () => {
+      urlFieldContainer.classList.remove('hidden');
+      memoryUrlInput.required = true;
+      contentFieldContainer.classList.add('hidden');
+      memoryContentInput.required = false;
+      updateTypeVisuals('video');
+    });
+
+    typeLetter.addEventListener('change', () => {
+      urlFieldContainer.classList.add('hidden');
+      memoryUrlInput.required = false;
+      contentFieldContainer.classList.remove('hidden');
+      memoryContentInput.required = true;
+      updateTypeVisuals('letter');
+    });
+
+    // Guardar nuevo recuerdo (Carolina Form Submit)
+    uploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const type = document.querySelector('input[name="memory-type"]:checked').value;
+      const title = memoryTitleInput.value.trim();
+      const date = memoryDateInput.value;
+      
+      let rawUrl = memoryUrlInput.value.trim();
+      let content = memoryContentInput.value.trim();
+      
+      // Auto-conversión si es enlace de Google Drive y es tipo imagen o video
+      if (type !== 'letter' && rawUrl.includes('drive.google.com')) {
+        rawUrl = convertGoogleDriveLink(rawUrl);
+      }
+      
+      const newMemory = {
+        id: 'custom-' + Date.now(),
+        type: type,
+        title: title,
+        date: date || new Date().toISOString().split('T')[0],
+        url: type !== 'letter' ? rawUrl : undefined,
+        content: type === 'letter' ? content : undefined,
+        isDefault: false
+      };
+      
+      // Obtener lista actual de localStorage
+      const stored = localStorage.getItem('ayc_memories');
+      let customList = [];
+      if (stored) {
+        try {
+          customList = JSON.parse(stored);
+        } catch (err) {
+          customList = [];
+        }
+      }
+      
+      // Insertar nuevo y guardar
+      customList.unshift(newMemory);
+      saveCustomMemoriesToLocalStorage(customList);
+      
+      // Recargar y actualizar galería
+      loadMemories();
+      renderGallery();
+      
+      // Ocultar modal y mostrar feedback
+      uploadModal.classList.add('hidden');
+      uploadModal.classList.remove('flex');
+      showToast("¡Recuerdo añadido con éxito!");
+    });
+
+    // ==================== TOAST SYSTEM ====================
+    let toastTimeout = null;
+    function showToast(message) {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      
+      toastMessage.innerText = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      
+      // Transición de subida
+      setTimeout(() => {
+        toast.classList.remove('translate-y-10', 'opacity-0');
+      }, 50);
+      
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
