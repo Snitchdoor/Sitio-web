@@ -456,27 +456,25 @@
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
       
-      <h3 class="font-playfair text-2xl font-bold text-warm-900 mb-2">Crear Nuevo Recuerdo</h3>
-      <p class="font-jakarta text-xs text-warm-600 mb-6">Agrega una foto, video o una carta especial a nuestro álbum.</p>
+      <h3 id="modal-title" class="font-playfair text-2xl font-bold text-warm-900 mb-2">Crear Nuevo Recuerdo</h3>
+      <p id="modal-subtitle" class="font-jakarta text-xs text-warm-600 mb-6">Agrega una foto, video o una carta especial a nuestro álbum.</p>
       
       <form id="upload-form" class="space-y-4">
         <!-- Type Selection -->
         <div>
           <label class="block text-[11px] font-bold text-warm-700 uppercase tracking-wider mb-2 pl-1">Tipo de Recuerdo</label>
           <div class="grid grid-cols-3 gap-2">
-            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-photo-label">
-              <input type="radio" name="memory-type" value="photo" checked class="sr-only" id="type-photo">
+            <button type="button" id="btn-type-photo" class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700">
               <i class="fa-regular fa-image mr-1.5 text-warm-600"></i> Foto
-            </label>
-            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-video-label">
-              <input type="radio" name="memory-type" value="video" class="sr-only" id="type-video">
+            </button>
+            <button type="button" id="btn-type-video" class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700">
               <i class="fa-regular fa-circle-play mr-1.5 text-warm-600"></i> Video
-            </label>
-            <label class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700 focus-within:ring-2 focus-within:ring-warm-500" id="type-letter-label">
-              <input type="radio" name="memory-type" value="letter" class="sr-only" id="type-letter">
+            </button>
+            <button type="button" id="btn-type-letter" class="flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700">
               <i class="fa-regular fa-envelope mr-1.5 text-warm-600"></i> Carta
-            </label>
+            </button>
           </div>
+          <input type="hidden" id="memory-type" value="photo">
         </div>
 
         <!-- Caption/Title -->
@@ -515,7 +513,7 @@
         <!-- Submit Button -->
         <button type="submit" 
           class="w-full py-3 bg-gradient-to-r from-warm-700 to-warm-600 hover:from-warm-800 hover:to-warm-700 text-white font-semibold rounded-2xl shadow-lg shadow-warm-700/10 hover:shadow-warm-800/20 transform hover:-translate-y-0.5 transition-all duration-300 text-sm mt-4">
-          Guardar Recuerdo <i class="fa-solid fa-check ml-1.5 text-xs"></i>
+          <span id="submit-btn-text">Guardar Recuerdo <i class="fa-solid fa-check ml-1.5 text-xs"></i></span>
         </button>
       </form>
     </div>
@@ -541,6 +539,7 @@
     
     let currentUser = null;
     let memories = [];
+    let editingMemoryId = null;
     
     // Lista de recuerdos por defecto (para que no esté vacío el sitio al entrar)
     const DEFAULT_MEMORIES = [
@@ -632,12 +631,10 @@
     const urlFieldContainer = document.getElementById('url-field-container');
     const contentFieldContainer = document.getElementById('content-field-container');
     
-    const typePhoto = document.getElementById('type-photo');
-    const typeVideo = document.getElementById('type-video');
-    const typeLetter = document.getElementById('type-letter');
-    const typePhotoLabel = document.getElementById('type-photo-label');
-    const typeVideoLabel = document.getElementById('type-video-label');
-    const typeLetterLabel = document.getElementById('type-letter-label');
+    const memoryTypeInput = document.getElementById('memory-type');
+    const btnTypePhoto = document.getElementById('btn-type-photo');
+    const btnTypeVideo = document.getElementById('btn-type-video');
+    const btnTypeLetter = document.getElementById('btn-type-letter');
     
     // Toast
     const toast = document.getElementById('toast');
@@ -945,16 +942,17 @@
     // ==================== MANEJO DE MEMORIAS (LOCAL STORAGE) ====================
     function loadMemories() {
       const stored = localStorage.getItem('ayc_memories');
-      let customMemories = [];
       if (stored) {
         try {
-          customMemories = JSON.parse(stored);
+          memories = JSON.parse(stored);
         } catch (e) {
-          localStorage.removeItem('ayc_memories');
+          memories = [...DEFAULT_MEMORIES];
+          saveCustomMemoriesToLocalStorage(memories);
         }
+      } else {
+        memories = [...DEFAULT_MEMORIES];
+        saveCustomMemoriesToLocalStorage(memories);
       }
-      // Unir los recuerdos por defecto con los personalizados cargados
-      memories = [...customMemories, ...DEFAULT_MEMORIES];
       
       // Ordenar por fecha de forma descendente (más recientes arriba)
       memories.sort((a, b) => {
@@ -1010,18 +1008,23 @@
           `;
         }
         
-        // Si el usuario es admin (Carolina), se habilita el botón de eliminar
-        const showDeleteBtn = currentUser && currentUser.role === 'admin';
-        const deleteButtonHtml = showDeleteBtn 
-          ? `<button onclick="deleteMemory('${memory.id}')" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-red-500/80 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 duration-200" title="Eliminar Recuerdo">
-               <i class="fa-regular fa-trash-can text-sm"></i>
-             </button>`
+        // Si el usuario es admin (Carolina), se habilitan los controles de edición y eliminación
+        const showAdminControls = currentUser && currentUser.role === 'admin';
+        const adminControlsHtml = showAdminControls 
+          ? `<div class="absolute top-3 right-3 z-20 flex gap-2">
+               <button onclick="editMemory('${memory.id}')" class="w-8 h-8 rounded-full bg-warm-700/90 hover:bg-warm-800 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 duration-200" style="background-color: rgba(126, 83, 69, 0.95);" title="Editar Recuerdo">
+                 <i class="fa-solid fa-pen text-[10px]"></i>
+               </button>
+               <button onclick="deleteMemory('${memory.id}')" class="w-8 h-8 rounded-full bg-red-500/80 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 duration-200" title="Eliminar Recuerdo">
+                 <i class="fa-regular fa-trash-can text-xs"></i>
+               </button>
+             </div>`
           : '';
 
         // Contenedor principal de la tarjeta con estilo Glassmorphic
         itemEl.innerHTML = `
           <div class="relative glass-card rounded-2xl overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 border border-white/40">
-            ${deleteButtonHtml}
+            ${adminControlsHtml}
             ${mediaContentHtml}
             <div class="p-4 sm:p-5">
               <div class="flex items-center justify-between gap-2">
@@ -1068,6 +1071,11 @@
 
     // ==================== EVENTOS Y COMPORTAMIENTO MODAL ====================
     adminUploadBtn.addEventListener('click', () => {
+      editingMemoryId = null;
+      document.getElementById('modal-title').innerText = "Crear Nuevo Recuerdo";
+      document.getElementById('modal-subtitle').innerText = "Agrega una foto, video o una carta especial a nuestro álbum.";
+      document.getElementById('submit-btn-text').innerHTML = 'Guardar Recuerdo <i class="fa-solid fa-check ml-1.5 text-xs"></i>';
+      
       // Limpiar formulario antes de abrir
       uploadForm.reset();
       resetModalFields();
@@ -1078,6 +1086,7 @@
     closeModalBtn.addEventListener('click', () => {
       uploadModal.classList.add('hidden');
       uploadModal.classList.remove('flex');
+      editingMemoryId = null;
     });
 
     // Control de visibilidad de los campos en el modal según tipo de recurso
@@ -1092,21 +1101,27 @@
     }
 
     function updateTypeVisuals(type) {
-      // Reset classes
-      typePhotoLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
-      typeVideoLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
-      typeLetterLabel.className = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
+      // Establecer valor del input hidden
+      memoryTypeInput.value = type;
+      
+      // Resetear clases de botones a inactivo
+      const inactiveClass = "flex items-center justify-center py-2.5 bg-white/60 border border-warm-200 rounded-xl cursor-pointer hover:bg-white/95 transition-all text-xs font-semibold text-warm-700";
+      const activeClass = "flex items-center justify-center py-2.5 bg-warm-700 border border-warm-700 rounded-xl cursor-pointer hover:bg-warm-800 transition-all text-xs font-semibold text-white shadow-md";
+      
+      btnTypePhoto.className = inactiveClass;
+      btnTypeVideo.className = inactiveClass;
+      btnTypeLetter.className = inactiveClass;
       
       if (type === 'photo') {
-        typePhotoLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+        btnTypePhoto.className = activeClass;
       } else if (type === 'video') {
-        typeVideoLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+        btnTypeVideo.className = activeClass;
       } else if (type === 'letter') {
-        typeLetterLabel.className += " border-warm-600 bg-warm-100/90 text-warm-900 ring-2 ring-warm-600/30";
+        btnTypeLetter.className = activeClass;
       }
     }
 
-    typePhoto.addEventListener('change', () => {
+    btnTypePhoto.addEventListener('click', () => {
       urlFieldContainer.classList.remove('hidden');
       memoryUrlInput.required = true;
       contentFieldContainer.classList.add('hidden');
@@ -1114,7 +1129,7 @@
       updateTypeVisuals('photo');
     });
 
-    typeVideo.addEventListener('change', () => {
+    btnTypeVideo.addEventListener('click', () => {
       urlFieldContainer.classList.remove('hidden');
       memoryUrlInput.required = true;
       contentFieldContainer.classList.add('hidden');
@@ -1122,7 +1137,7 @@
       updateTypeVisuals('video');
     });
 
-    typeLetter.addEventListener('change', () => {
+    btnTypeLetter.addEventListener('click', () => {
       urlFieldContainer.classList.add('hidden');
       memoryUrlInput.required = false;
       contentFieldContainer.classList.remove('hidden');
@@ -1130,31 +1145,60 @@
       updateTypeVisuals('letter');
     });
 
-    // Guardar nuevo recuerdo (Carolina Form Submit)
+    // EDITAR RECUERDO
+    window.editMemory = function(id) {
+      const memory = memories.find(item => item.id === id);
+      if (!memory) return;
+      
+      editingMemoryId = id;
+      
+      // Modificar textos del modal
+      document.getElementById('modal-title').innerText = "Editar Recuerdo";
+      document.getElementById('modal-subtitle').innerText = "Modifica los datos de este momento especial.";
+      document.getElementById('submit-btn-text').innerHTML = 'Guardar Cambios <i class="fa-solid fa-check ml-1.5 text-xs"></i>';
+      
+      // Cargar tipo y actualizar campos del modal
+      updateTypeVisuals(memory.type);
+      if (memory.type === 'letter') {
+        urlFieldContainer.classList.add('hidden');
+        memoryUrlInput.required = false;
+        contentFieldContainer.classList.remove('hidden');
+        memoryContentInput.required = true;
+        memoryContentInput.value = memory.content || '';
+        memoryUrlInput.value = '';
+      } else {
+        urlFieldContainer.classList.remove('hidden');
+        memoryUrlInput.required = true;
+        contentFieldContainer.classList.add('hidden');
+        memoryContentInput.required = false;
+        memoryUrlInput.value = memory.url || '';
+        memoryContentInput.value = '';
+      }
+      
+      // Rellenar campos comunes
+      memoryTitleInput.value = memory.title;
+      memoryDateInput.value = memory.date || '';
+      
+      // Mostrar modal
+      uploadModal.classList.remove('hidden');
+      uploadModal.classList.add('flex');
+    };
+
+    // Guardar nuevo o editar recuerdo (Carolina Form Submit)
     uploadForm.addEventListener('submit', (e) => {
       e.preventDefault();
       
-      const type = document.querySelector('input[name="memory-type"]:checked').value;
+      const type = memoryTypeInput.value;
       const title = memoryTitleInput.value.trim();
       const date = memoryDateInput.value;
       
       let rawUrl = memoryUrlInput.value.trim();
       let content = memoryContentInput.value.trim();
       
-      // Auto-conversión si es enlace de Google Drive y es tipo imagen o video
+      // Auto-conversión si es enlace de Google Drive
       if (type !== 'letter' && rawUrl.includes('drive.google.com')) {
         rawUrl = convertGoogleDriveLink(rawUrl);
       }
-      
-      const newMemory = {
-        id: 'custom-' + Date.now(),
-        type: type,
-        title: title,
-        date: date || new Date().toISOString().split('T')[0],
-        url: type !== 'letter' ? rawUrl : undefined,
-        content: type === 'letter' ? content : undefined,
-        isDefault: false
-      };
       
       // Obtener lista actual de localStorage
       const stored = localStorage.getItem('ayc_memories');
@@ -1167,18 +1211,57 @@
         }
       }
       
-      // Insertar nuevo y guardar
-      customList.unshift(newMemory);
+      if (editingMemoryId !== null) {
+        // Modo edición
+        const index = customList.findIndex(item => item.id === editingMemoryId);
+        if (index !== -1) {
+          customList[index] = {
+            ...customList[index],
+            type: type,
+            title: title,
+            date: date || new Date().toISOString().split('T')[0],
+            url: type !== 'letter' ? rawUrl : undefined,
+            content: type === 'letter' ? content : undefined
+          };
+        } else {
+          // Si por alguna razón editamos una memoria que no está en la lista custom
+          customList.push({
+            id: editingMemoryId,
+            type: type,
+            title: title,
+            date: date || new Date().toISOString().split('T')[0],
+            url: type !== 'letter' ? rawUrl : undefined,
+            content: type === 'letter' ? content : undefined,
+            isDefault: false
+          });
+        }
+        showToast("¡Recuerdo modificado con éxito!");
+      } else {
+        // Modo creación
+        const newMemory = {
+          id: 'custom-' + Date.now(),
+          type: type,
+          title: title,
+          date: date || new Date().toISOString().split('T')[0],
+          url: type !== 'letter' ? rawUrl : undefined,
+          content: type === 'letter' ? content : undefined,
+          isDefault: false
+        };
+        customList.unshift(newMemory);
+        showToast("¡Recuerdo añadido con éxito!");
+      }
+      
+      // Guardar de vuelta en local storage
       saveCustomMemoriesToLocalStorage(customList);
       
       // Recargar y actualizar galería
       loadMemories();
       renderGallery();
       
-      // Ocultar modal y mostrar feedback
+      // Ocultar modal
       uploadModal.classList.add('hidden');
       uploadModal.classList.remove('flex');
-      showToast("¡Recuerdo añadido con éxito!");
+      editingMemoryId = null;
     });
 
     // ==================== TOAST SYSTEM ====================
